@@ -66,7 +66,7 @@ jobs:
             --enable-swscale \
             --enable-swresample \
             --enable-small \
-            --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O2 -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include" \
+            --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O2 -D__3DS__ -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include" \
             --extra-ldflags="-specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -L/opt/devkitpro/libctru/lib -L/opt/devkitpro/portlibs/3ds/lib -lctru" \
             || (tail -n 60 ffbuild/config.log && exit 1)
           make -j$(nproc)
