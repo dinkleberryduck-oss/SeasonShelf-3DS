@@ -22,7 +22,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /opt/devkitpro/portlibs/3ds
-          key: 3ds-ffmpeg-6.1.2-v1
+          key: 3ds-ffmpeg-6.1.2-v2
 
       - name: Build minimal FFmpeg for 3DS
         if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
@@ -66,8 +66,9 @@ jobs:
             --enable-swscale \
             --enable-swresample \
             --enable-small \
-            --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O2 -D__3DS__" \
-            --extra-ldflags="-specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft"
+            --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O2 -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include" \
+            --extra-ldflags="-specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -L/opt/devkitpro/libctru/lib -L/opt/devkitpro/portlibs/3ds/lib -lctru" \
+            || (tail -n 60 ffbuild/config.log && exit 1)
           make -j$(nproc)
           make install
 
