@@ -22,9 +22,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /opt/devkitpro/portlibs/3ds
-          key: 3ds-ffmpeg-6.1.2-v2
+          key: 3ds-ffmpeg-6.1.2-v3-asm-o3
 
-      - name: Build minimal FFmpeg for 3DS
+      - name: Build optimized ARMv6 FFmpeg for 3DS
         if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
         run: |
           set -e
@@ -43,8 +43,12 @@ jobs:
             --enable-static \
             --disable-shared \
             --disable-runtime-cpudetect \
-            --disable-asm \
-            --disable-inline-asm \
+            --enable-asm \
+            --enable-armv5te \
+            --enable-armv6 \
+            --enable-vfp \
+            --disable-armv6t2 \
+            --disable-neon \
             --disable-programs \
             --disable-doc \
             --disable-network \
@@ -65,8 +69,7 @@ jobs:
             --enable-decoder=h264,mpeg4,mjpeg,aac,mp3 \
             --enable-swscale \
             --enable-swresample \
-            --enable-small \
-            --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O2 -D__3DS__ -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include" \
+            --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O3 -D__3DS__ -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include" \
             --extra-ldflags="-specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -L/opt/devkitpro/libctru/lib -L/opt/devkitpro/portlibs/3ds/lib -lctru" \
             || (tail -n 60 ffbuild/config.log && exit 1)
           make -j$(nproc)
