@@ -22,7 +22,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /opt/devkitpro/portlibs/3ds
-          key: 3ds-ffmpeg-6.1.2-v3-asm-o3
+          key: 3ds-ffmpeg-6.1.2-v4-enc
 
       - name: Build optimized ARMv6 FFmpeg for 3DS
         if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
@@ -67,6 +67,8 @@ jobs:
             --enable-demuxer=mov,avi,matroska,mpegts \
             --enable-parser=h264,mpeg4video,mjpeg,aac,mpegaudio \
             --enable-decoder=h264,mpeg4,mjpeg,aac,mp3 \
+            --enable-encoder=mpeg4 \
+            --enable-muxer=mp4 \
             --enable-swscale \
             --enable-swresample \
             --extra-cflags="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -mword-relocations -ffunction-sections -O3 -D__3DS__ -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include" \
